@@ -14,6 +14,7 @@ export const GlobalWaterLayer: React.FC = () => {
     let height = (canvas.height = window.innerHeight);
 
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const handleResize = () => {
       if (!canvas) return;
@@ -22,8 +23,8 @@ export const GlobalWaterLayer: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    // Rising H2 micro-bubbles across the entire viewport
-    const bubbleCount = width < 640 ? 28 : 48;
+    // Rising H2 micro-bubbles across the entire viewport (lighter on mobile for 60fps)
+    const bubbleCount = width < 640 ? 14 : 32;
     const bubbles = Array.from({ length: bubbleCount }, () => {
       const r = Math.random() * 3.8 + 1.5;
       return {
@@ -109,6 +110,10 @@ export const GlobalWaterLayer: React.FC = () => {
     window.addEventListener('mouseleave', handleMouseLeave);
 
     const render = () => {
+      if (document.hidden || prefersReducedMotion) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
 
       // 1. Hero-style pure-water radial gradient glow across the whole site

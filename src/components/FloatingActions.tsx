@@ -37,7 +37,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onOpenDemoModa
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl shadow-emerald-900/20 transition-all duration-300 hover:scale-105"
+          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl shadow-emerald-900/20 transition-all duration-300 hover:scale-105"
           aria-label="Chat on WhatsApp"
         >
           <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
@@ -63,8 +63,9 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onOpenDemoModa
 
           {/* Book Demo (Center) */}
           <button
+            type="button"
             onClick={onOpenDemoModal}
-            className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 text-white font-semibold active:opacity-90 shadow-sm"
+            className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-gradient-to-r from-blue-700 to-sky-700 text-white font-semibold active:opacity-90 shadow-sm"
           >
             <Calendar className="w-4 h-4 text-white mb-0.5" />
             <span className="text-[10px] font-semibold">Book Demo</span>

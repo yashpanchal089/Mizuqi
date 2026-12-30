@@ -143,8 +143,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
             {/* Primary Action Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <button
+                type="button"
                 onClick={() => onNavigate('products')}
-                className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 shadow-lg shadow-sky-600/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-base font-semibold text-white bg-gradient-to-r from-blue-700 to-sky-700 hover:from-blue-800 hover:to-sky-800 shadow-lg shadow-sky-700/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>Explore Our Products</span>
                 <ArrowRight className="w-5 h-5 text-white" />
@@ -194,6 +195,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                       <img
                         src={slide.src}
                         alt={slide.alt}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
                         className="w-full h-full object-cover object-center"
                       />
                     </div>
@@ -272,6 +276,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
             <img
               src="/images/call-us-now.png"
               alt="Call Us Now +91 98929 32622"
+              loading="lazy"
+              decoding="async"
               className="h-24 sm:h-28 w-auto object-contain mx-auto sm:mx-0 group-hover:scale-[1.02] transition-transform"
             />
             <div className="text-center sm:text-right pr-0 sm:pr-4 space-y-1.5">

@@ -118,6 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Main Navigation Bar */}
       <nav
+        aria-label="Primary Navigation"
         className={`w-full transition-all duration-300 ${
           isScrolled
             ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-md py-2'
@@ -126,19 +127,22 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">
           {/* Logo */}
-          <div
+          <button
+            type="button"
             onClick={() => handleLinkClick('home')}
-            className="cursor-pointer group flex items-center shrink-0"
-            title="MIZUQI - Advanced Water Technology"
+            className="cursor-pointer group flex items-center shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-700 rounded-lg"
+            aria-label="MIZUQI Home"
           >
             <img
               src="/images/mizuqi-logo.png"
               alt="MIZUQI Water Technology"
+              width={180}
+              height={64}
               className={`w-auto object-contain transition-all duration-300 group-hover:scale-105 ${
                 isScrolled ? 'h-9 sm:h-11' : 'h-11 sm:h-14 md:h-16'
               }`}
             />
-          </div>
+          </button>
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
@@ -155,7 +159,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     onMouseLeave={() => setIsProductsDropdownOpen(false)}
                   >
                     <button
+                      type="button"
                       onClick={() => setIsProductsDropdownOpen((prev) => !prev)}
+                      aria-expanded={isProductsDropdownOpen}
+                      aria-haspopup="true"
                       className={`relative inline-flex items-center gap-1 rounded-full transition-all duration-300 whitespace-nowrap ${
                         isScrolled
                           ? 'px-2.5 xl:px-3 py-1.5 text-xs xl:text-sm'
@@ -271,8 +278,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Desktop Action Button */}
           <div className="hidden lg:flex items-center shrink-0">
             <button
+              type="button"
               onClick={onOpenDemoModal}
-              className={`flex items-center gap-1.5 rounded-full font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 transition-all duration-300 shadow-md shadow-sky-600/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap ${
+              className={`flex items-center gap-1.5 rounded-full font-semibold text-white bg-gradient-to-r from-blue-700 to-sky-700 hover:from-blue-800 hover:to-sky-800 transition-all duration-300 shadow-md shadow-sky-700/20 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap ${
                 isScrolled ? 'px-4 py-2 text-xs' : 'px-5 py-2.5 text-sm'
               }`}
             >
@@ -284,13 +292,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Mobile Menu Hamburger */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
+              type="button"
               onClick={onOpenDemoModal}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 shadow-sm"
+              className="px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-gradient-to-r from-blue-700 to-sky-700 shadow-sm"
             >
               Book Demo
             </button>
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-expanded={isMobileMenuOpen}
               className="p-2 rounded-lg bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 transition-colors"
               aria-label="Toggle Mobile Menu"
             >

@@ -202,6 +202,8 @@ export const HomeCarousel: React.FC<HomeCarouselProps> = ({
               <img
                 src={current.image}
                 alt={current.title}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
               />
               <div className="absolute bottom-3 left-3 right-3 bg-slate-900/80 backdrop-blur-md px-3 py-2 rounded-xl border border-white/15 flex items-center justify-between text-[11px] text-white">

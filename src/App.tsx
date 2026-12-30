@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { DemoBookingModal } from './components/DemoBookingModal';
@@ -6,16 +6,35 @@ import { FloatingActions } from './components/FloatingActions';
 import { WaterWaveDivider } from './components/WaterWaveDivider';
 import { GlobalWaterLayer } from './components/GlobalWaterLayer';
 import { HomePage } from './pages/HomePage';
-import { ProductsPage } from './pages/ProductsPage';
-import { TechnologyPage } from './pages/TechnologyPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { WhyIonizerPage } from './pages/WhyIonizerPage';
-import { BlogPage } from './pages/BlogPage';
-import { TestimonialsPage } from './pages/TestimonialsPage';
-import { FaqPage } from './pages/FaqPage';
-import { TermsPage } from './pages/TermsPage';
 import type { ProductCategory } from './data/products';
+
+const ProductsPage = lazy(() =>
+  import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+);
+const TechnologyPage = lazy(() =>
+  import('./pages/TechnologyPage').then((m) => ({ default: m.TechnologyPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const WhyIonizerPage = lazy(() =>
+  import('./pages/WhyIonizerPage').then((m) => ({ default: m.WhyIonizerPage }))
+);
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+);
+const TestimonialsPage = lazy(() =>
+  import('./pages/TestimonialsPage').then((m) => ({ default: m.TestimonialsPage }))
+);
+const FaqPage = lazy(() =>
+  import('./pages/FaqPage').then((m) => ({ default: m.FaqPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/TermsPage').then((m) => ({ default: m.TermsPage }))
+);
 
 const VALID_PAGES = [
   'home',
@@ -48,7 +67,6 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Synchronize hash with current page
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
@@ -85,13 +103,13 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50/35 via-white/95 to-sky-50/35 text-slate-800 selection:bg-sky-500 selection:text-white relative">
+    <div className="min-h-screen flex flex-col bg-gradient-to-b from-sky-50/35 via-white/95 to-sky-50/35 text-slate-800 selection:bg-sky-700 selection:text-white relative">
       {/* Site-wide Hero Water Background, Bubbles, Cursor Droplet Trail & Click Ripples */}
       <GlobalWaterLayer />
 
       {/* Liquid Scroll Progress Bar */}
       <div
-        className="fixed top-0 left-0 z-[60] h-1 bg-gradient-to-r from-cyan-400 via-sky-500 to-blue-600 transition-[width] duration-150 pointer-events-none"
+        className="fixed top-0 left-0 z-[60] h-1 bg-gradient-to-r from-cyan-500 via-sky-600 to-blue-700 transition-[width] duration-150 pointer-events-none"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
@@ -105,41 +123,49 @@ export const App: React.FC = () => {
 
       {/* Main Page View with Fluid Water Entry Animation */}
       <main key={currentPage} className="flex-1 animate-water-enter relative z-10">
-        {currentPage === 'home' && (
-          <HomePage
-            onNavigate={handleNavigate}
-            onOpenDemoModal={handleOpenDemoModal}
-          />
-        )}
-        {currentPage === 'about' && <AboutPage />}
-        {currentPage === 'products' && (
-          <ProductsPage
-            onOpenDemoModal={handleOpenDemoModal}
-            initialCategory={productCategoryFilter}
-            initialProductId={selectedProductId}
-          />
-        )}
-        {currentPage === 'why-ionizer' && (
-          <WhyIonizerPage
-            onNavigate={handleNavigate}
-            onOpenDemoModal={handleOpenDemoModal}
-          />
-        )}
-        {currentPage === 'technology' && <TechnologyPage />}
-        {currentPage === 'blog' && (
-          <BlogPage onOpenDemoModal={handleOpenDemoModal} />
-        )}
-        {currentPage === 'testimonials' && (
-          <TestimonialsPage onOpenDemoModal={handleOpenDemoModal} />
-        )}
-        {currentPage === 'faq' && (
-          <FaqPage
-            onNavigate={handleNavigate}
-            onOpenDemoModal={handleOpenDemoModal}
-          />
-        )}
-        {currentPage === 'contact' && <ContactPage />}
-        {currentPage === 'terms' && <TermsPage onNavigate={handleNavigate} />}
+        <Suspense
+          fallback={
+            <div className="min-h-[50vh] flex items-center justify-center text-sky-800 text-sm font-semibold">
+              Loading page...
+            </div>
+          }
+        >
+          {currentPage === 'home' && (
+            <HomePage
+              onNavigate={handleNavigate}
+              onOpenDemoModal={handleOpenDemoModal}
+            />
+          )}
+          {currentPage === 'about' && <AboutPage />}
+          {currentPage === 'products' && (
+            <ProductsPage
+              onOpenDemoModal={handleOpenDemoModal}
+              initialCategory={productCategoryFilter}
+              initialProductId={selectedProductId}
+            />
+          )}
+          {currentPage === 'why-ionizer' && (
+            <WhyIonizerPage
+              onNavigate={handleNavigate}
+              onOpenDemoModal={handleOpenDemoModal}
+            />
+          )}
+          {currentPage === 'technology' && <TechnologyPage />}
+          {currentPage === 'blog' && (
+            <BlogPage onOpenDemoModal={handleOpenDemoModal} />
+          )}
+          {currentPage === 'testimonials' && (
+            <TestimonialsPage onOpenDemoModal={handleOpenDemoModal} />
+          )}
+          {currentPage === 'faq' && (
+            <FaqPage
+              onNavigate={handleNavigate}
+              onOpenDemoModal={handleOpenDemoModal}
+            />
+          )}
+          {currentPage === 'contact' && <ContactPage />}
+          {currentPage === 'terms' && <TermsPage onNavigate={handleNavigate} />}
+        </Suspense>
       </main>
 
       {/* Global Interactive Demo Booking Modal */}
@@ -149,7 +175,7 @@ export const App: React.FC = () => {
         preSelectedProduct={modalPreselectedProduct}
       />
 
-      {/* Floating WhatsApp and Mobile Quick Action Bar */}
+      {/* Floating WhatsApp, Call Us Now & Mobile Quick Action Bar */}
       <FloatingActions onOpenDemoModal={() => handleOpenDemoModal()} />
 
       {/* Flowing Water Wave Divider into Footer */}

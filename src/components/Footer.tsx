@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
 
           {/* Navigation Links */}
           <div className="space-y-3">
-            <h4 className="text-sky-950 text-xs font-bold uppercase tracking-wider">Navigation</h4>
+            <h3 className="text-sky-950 text-xs font-bold uppercase tracking-wider">Navigation</h3>
             <ul className="space-y-2 text-sm">
               {[
                 { id: 'home', label: 'Home' },
@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
 
           {/* Products & Systems */}
           <div className="space-y-3">
-            <h4 className="text-sky-950 text-xs font-bold uppercase tracking-wider">Categories</h4>
+            <h3 className="text-sky-950 text-xs font-bold uppercase tracking-wider">Categories</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <button
@@ -126,7 +126,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
 
           {/* Contact Details */}
           <div className="space-y-3">
-            <h4 className="text-sky-950 text-xs font-bold uppercase tracking-wider">Headquarters</h4>
+            <h3 className="text-sky-950 text-xs font-bold uppercase tracking-wider">Headquarters</h3>
             <div className="space-y-2.5 text-xs">
               <div className="flex items-start gap-2 text-slate-700">
                 <MapPin className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
@@ -220,7 +220,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
           <div>
             &copy; {new Date().getFullYear()} MIZUQI Water Technology. All rights reserved.
           </div>

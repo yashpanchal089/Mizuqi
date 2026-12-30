@@ -120,7 +120,7 @@ export const Product3DShowcase: React.FC<Product3DShowcaseProps> = ({
               onClick={() => setSelectedId(m.id)}
               className={`px-4 py-2 rounded-full text-xs font-bold transition-all border ${
                 selectedId === m.id
-                  ? 'bg-sky-600 text-white border-sky-600 shadow-md'
+                  ? 'bg-sky-700 text-white border-sky-700 shadow-md'
                   : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300'
               }`}
             >
@@ -151,6 +151,8 @@ export const Product3DShowcase: React.FC<Product3DShowcaseProps> = ({
                 <img
                   src={active.image}
                   alt={active.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-tr from-sky-900/25 via-transparent to-cyan-300/20 pointer-events-none" />
@@ -235,8 +237,9 @@ export const Product3DShowcase: React.FC<Product3DShowcaseProps> = ({
 
           <div className="flex flex-wrap gap-3 pt-1">
             <button
+              type="button"
               onClick={() => onNavigate('products', active.id)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 shadow-md transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-blue-700 to-sky-700 hover:from-blue-800 hover:to-sky-800 shadow-md transition-all"
             >
               <span>View {active.id.toUpperCase()} Range</span>
               <ArrowRight className="w-4 h-4" />
