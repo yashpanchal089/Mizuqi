@@ -9,17 +9,41 @@ export const GlobalWaterLayer: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId: number;
+    let animId = 0;
+    let startTimer: ReturnType<typeof setTimeout>;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let cachedBgGrad = ctx.createRadialGradient(
+      width * 0.5,
+      height * 0.32,
+      60,
+      width * 0.5,
+      height * 0.5,
+      width * 0.8
+    );
+    cachedBgGrad.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
+    cachedBgGrad.addColorStop(0.6, 'rgba(240, 249, 255, 0.3)');
+    cachedBgGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
     const handleResize = () => {
       if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      cachedBgGrad = ctx.createRadialGradient(
+        width * 0.5,
+        height * 0.32,
+        60,
+        width * 0.5,
+        height * 0.5,
+        width * 0.8
+      );
+      cachedBgGrad.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
+      cachedBgGrad.addColorStop(0.6, 'rgba(240, 249, 255, 0.3)');
+      cachedBgGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
     };
     window.addEventListener('resize', handleResize);
 
@@ -109,26 +133,22 @@ export const GlobalWaterLayer: React.FC = () => {
     window.addEventListener('click', handleClick, { passive: true });
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    const render = () => {
+    let lastFrameTime = 0;
+    const render = (now = 0) => {
       if (document.hidden || prefersReducedMotion) {
         animId = requestAnimationFrame(render);
         return;
       }
+      // Throttle to ~30fps to keep main thread responsive on mobile
+      if (now - lastFrameTime < 32) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = now;
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Hero-style pure-water radial gradient glow across the whole site
-      const bgGrad = ctx.createRadialGradient(
-        width * 0.5,
-        height * 0.32,
-        60,
-        width * 0.5,
-        height * 0.5,
-        width * 0.8
-      );
-      bgGrad.addColorStop(0, 'rgba(224, 242, 254, 0.55)');
-      bgGrad.addColorStop(0.6, 'rgba(240, 249, 255, 0.3)');
-      bgGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = bgGrad;
+      // 1. Hero-style pure-water radial gradient glow (cached)
+      ctx.fillStyle = cachedBgGrad;
       ctx.fillRect(0, 0, width, height);
 
       // 2. Layered translucent flowing water waves (Hero background across whole site)
@@ -269,9 +289,13 @@ export const GlobalWaterLayer: React.FC = () => {
       animId = requestAnimationFrame(render);
     };
 
-    render();
+    // Defer animation start until after initial FCP/LCP paint
+    startTimer = setTimeout(() => {
+      animId = requestAnimationFrame(render);
+    }, 650);
 
     return () => {
+      clearTimeout(startTimer);
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('click', handleClick);

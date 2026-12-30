@@ -112,8 +112,8 @@ export const WaterSimulator: React.FC<WaterSimulatorProps> = ({ onOpenDemoModal 
               </div>
             </div>
 
-            <div className="mt-4 text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-              <Droplets className="w-3.5 h-3.5 text-sky-600" />
+            <div className="mt-4 text-xs font-semibold text-slate-600 flex items-center gap-1.5">
+              <Droplets className="w-3.5 h-3.5 text-sky-700" />
               <span>Interactive Water Glass Visualizer</span>
             </div>
           </div>
@@ -134,11 +134,12 @@ export const WaterSimulator: React.FC<WaterSimulatorProps> = ({ onOpenDemoModal 
             <div className="flex flex-wrap gap-2">
               {WATER_MODES.map((mode) => (
                 <button
+                  type="button"
                   key={mode.id}
                   onClick={() => setModeId(mode.id)}
                   className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
                     modeId === mode.id
-                      ? 'bg-sky-600 text-white border-sky-600 shadow-md'
+                      ? 'bg-sky-700 text-white border-sky-700 shadow-md'
                       : 'bg-white text-slate-700 border-slate-200 hover:border-sky-300'
                   }`}
                 >
@@ -173,8 +174,9 @@ export const WaterSimulator: React.FC<WaterSimulatorProps> = ({ onOpenDemoModal 
             <p className="text-sm text-slate-600 leading-relaxed">{active.description}</p>
 
             <button
+              type="button"
               onClick={onOpenDemoModal}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 shadow-md transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-blue-700 to-sky-700 hover:from-blue-800 hover:to-sky-800 shadow-md transition-all"
             >
               <span>Test Your Own Tap Water Free</span>
               <ArrowRight className="w-4 h-4" />

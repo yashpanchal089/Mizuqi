@@ -219,19 +219,24 @@ export const HomeCarousel: React.FC<HomeCarouselProps> = ({
           </div>
         </div>
 
-        {/* Bottom Progress Dots */}
-        <div className="px-6 pb-5 flex items-center justify-center gap-2">
+        {/* Bottom Progress Dots (24px+ touch targets) */}
+        <div className="px-6 pb-4 flex items-center justify-center gap-0.5">
           {SLIDES.map((s, idx) => (
             <button
+              type="button"
               key={s.id}
               onClick={() => setActiveIndex(idx)}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                idx === activeIndex
-                  ? 'w-8 bg-cyan-400'
-                  : 'w-2 bg-white/30 hover:bg-white/50'
-              }`}
+              className="p-2 flex items-center justify-center"
               aria-label={`Go to slide ${idx + 1}`}
-            />
+            >
+              <span
+                className={`block h-2 rounded-full transition-all duration-300 ${
+                  idx === activeIndex
+                    ? 'w-8 bg-cyan-400'
+                    : 'w-2 bg-white/40 hover:bg-white/60'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>

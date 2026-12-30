@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import {
   Sparkles,
   ArrowRight,
@@ -19,13 +19,20 @@ import {
   Sliders
 } from 'lucide-react';
 import { WaterWaveDivider } from '../components/WaterWaveDivider';
-import { WaterSimulator } from '../components/WaterSimulator';
-import { HomeCarousel } from '../components/HomeCarousel';
-import { Product3DShowcase } from '../components/Product3DShowcase';
 import type { ProductCategory } from '../data/products';
 import { COMPANY_INFO } from '../data/company';
 import { PRODUCTS_DATA } from '../data/products';
 import { FAQS_DATA } from '../data/faq';
+
+const WaterSimulator = lazy(() =>
+  import('../components/WaterSimulator').then((m) => ({ default: m.WaterSimulator }))
+);
+const HomeCarousel = lazy(() =>
+  import('../components/HomeCarousel').then((m) => ({ default: m.HomeCarousel }))
+);
+const Product3DShowcase = lazy(() =>
+  import('../components/Product3DShowcase').then((m) => ({ default: m.Product3DShowcase }))
+);
 
 interface HomePageProps {
   onNavigate: (page: string, category?: ProductCategory | 'all') => void;
@@ -130,7 +137,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
             {/* Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-sky-950 tracking-tight leading-[1.14]">
               A Better Relationship{' '}
-              <span className="bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-500 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-700 via-sky-700 to-cyan-700 bg-clip-text text-transparent">
                 with Water.
               </span>
             </h1>
@@ -240,17 +247,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                   </span>
                 </div>
 
-                {/* Slide Dots */}
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-slate-900/40 backdrop-blur-md px-2.5 py-1.5 rounded-full">
+                {/* Slide Dots (24px+ touch targets) */}
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-0.5 bg-slate-900/55 backdrop-blur-md px-2 py-0.5 rounded-full">
                   {HERO_SLIDES.map((_, idx) => (
                     <button
+                      type="button"
                       key={idx}
                       onClick={() => setHeroSlide(idx)}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        heroSlide === idx ? 'w-5 bg-cyan-300' : 'w-1.5 bg-white/60 hover:bg-white'
-                      }`}
+                      className="p-2 flex items-center justify-center"
                       aria-label={`Slide ${idx + 1}`}
-                    />
+                    >
+                      <span
+                        className={`block h-1.5 rounded-full transition-all duration-300 ${
+                          heroSlide === idx ? 'w-5 bg-cyan-300' : 'w-1.5 bg-white/75'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
               </div>
@@ -287,7 +299,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
               <div className="text-2xl sm:text-3xl font-extrabold text-sky-950 group-hover:text-red-600 transition-colors">
                 +91 98929 32622
               </div>
-              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-600 text-white text-xs font-bold shadow-sm">
+              <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-700 text-white text-xs font-bold shadow-sm">
                 <Phone className="w-3.5 h-3.5" />
                 <span>Tap to Call Now</span>
               </div>
@@ -296,24 +308,27 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
         </a>
       </section>
 
-      {/* Spotlight Carousel Section */}
-      <HomeCarousel
-        onNavigate={onNavigate}
-        onOpenDemoModal={() => onOpenDemoModal()}
-      />
+      {/* Lazy-Loaded Interactive Below-the-Fold Sections */}
+      <Suspense fallback={<div className="py-12 text-center text-xs text-slate-600">Loading interactive showcase...</div>}>
+        {/* Spotlight Carousel Section */}
+        <HomeCarousel
+          onNavigate={onNavigate}
+          onOpenDemoModal={() => onOpenDemoModal()}
+        />
 
-      <WaterWaveDivider flip className="opacity-70" />
+        <WaterWaveDivider flip className="opacity-70" />
 
-      {/* Interactive 3D Product & Practical Water Architecture Showcase */}
-      <Product3DShowcase
-        onNavigate={onNavigate}
-        onOpenDemoModal={onOpenDemoModal}
-      />
+        {/* Interactive 3D Product & Practical Water Architecture Showcase */}
+        <Product3DShowcase
+          onNavigate={onNavigate}
+          onOpenDemoModal={onOpenDemoModal}
+        />
 
-      <WaterWaveDivider className="opacity-70" />
+        <WaterWaveDivider className="opacity-70" />
 
-      {/* Interactive Live Water Glass Simulator */}
-      <WaterSimulator onOpenDemoModal={() => onOpenDemoModal()} />
+        {/* Interactive Live Water Glass Simulator */}
+        <WaterSimulator onOpenDemoModal={() => onOpenDemoModal()} />
+      </Suspense>
 
       {/* =========================================================================
           PRODUCT SHOWCASE SECTION
@@ -344,6 +359,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 <img
                   src={product.image}
                   alt={product.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-lg border border-sky-200 text-[11px] font-semibold text-sky-800 shadow-xs">
@@ -384,8 +401,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                     View Specs
                   </button>
                   <button
+                    type="button"
                     onClick={() => onOpenDemoModal(product.name)}
-                    className="py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 shadow-sm"
+                    className="py-2.5 px-4 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-blue-700 to-sky-700 hover:from-blue-800 hover:to-sky-800 shadow-sm"
                   >
                     Enquire
                   </button>
@@ -419,6 +437,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 <img
                   src="/images/ionization-cell.jpg"
                   alt="Precision Electrolytic Ionization Cell Technology"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
@@ -426,9 +446,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                   <div className="text-xs font-bold text-sky-700 uppercase tracking-wider mb-1">
                     Science in Motion
                   </div>
-                  <h4 className="text-sky-950 font-bold text-base">
+                  <h3 className="text-sky-950 font-bold text-base">
                     Electrolysis Cell: Micro-Mesh Ti/Pt Anode &amp; Cathode Stack
-                  </h4>
+                  </h3>
                   <p className="text-xs text-slate-600 mt-1 leading-relaxed">
                     High-efficiency direct current passes between platinum-clad plates to generate stable alkaline and acidic streams without chemicals.
                   </p>
@@ -586,6 +606,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 <img
                   src="/images/lab-testing.jpg"
                   alt="MIZUQI Water Technology Spectrometry and Assembly Lab"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto object-cover"
                 />
               </div>
