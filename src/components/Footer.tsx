@@ -21,6 +21,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
               <img
                 src="/images/mizuqi-logo.png"
                 alt="MIZUQI Water Technology"
+                width={180}
+                height={80}
+                loading="lazy"
+                decoding="async"
                 className="h-16 sm:h-20 w-auto object-contain"
               />
             </div>
@@ -135,12 +139,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
                 </span>
               </div>
 
-              <div className="pt-1 flex flex-col gap-1.5">
+              <div className="pt-1 flex flex-col gap-2">
                 <a
                   href={`tel:${COMPANY_INFO.phone}`}
-                  className="flex items-center gap-2 text-slate-800 hover:text-sky-700 transition-colors"
+                  className="flex items-center gap-2 py-1 text-slate-800 hover:text-sky-700 transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5 text-sky-600" />
+                  <Phone className="w-3.5 h-3.5 text-sky-700" />
                   <span className="font-semibold">{COMPANY_INFO.phoneDisplay}</span>
                 </a>
 
@@ -150,17 +154,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-emerald-700 hover:text-emerald-800 transition-colors font-medium"
+                  className="flex items-center gap-2 py-1 text-emerald-800 hover:text-emerald-900 transition-colors font-medium"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-emerald-600" />
+                  <MessageCircle className="w-3.5 h-3.5 text-emerald-700" />
                   <span>WhatsApp: {COMPANY_INFO.whatsappDisplay}</span>
                 </a>
 
                 <a
                   href={`mailto:${COMPANY_INFO.email}`}
-                  className="flex items-center gap-2 text-slate-700 hover:text-sky-700 transition-colors"
+                  className="flex items-center gap-2 py-1 text-slate-700 hover:text-sky-700 transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-sky-600" />
+                  <Mail className="w-3.5 h-3.5 text-sky-700" />
                   <span>{COMPANY_INFO.email}</span>
                 </a>
 
@@ -168,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenDemoModal }) =
                   href={COMPANY_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sky-700 hover:text-sky-900 text-xs mt-1 underline font-medium"
+                  className="inline-flex items-center gap-1.5 py-1 text-sky-700 hover:text-sky-900 text-xs mt-1 underline font-medium"
                 >
                   <Navigation className="w-3.5 h-3.5" />
                   <span>Get Directions on Google Maps</span>

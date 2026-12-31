@@ -151,6 +151,8 @@ export const Product3DShowcase: React.FC<Product3DShowcaseProps> = ({
                 <img
                   src={active.image}
                   alt={active.name}
+                  width={640}
+                  height={480}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"

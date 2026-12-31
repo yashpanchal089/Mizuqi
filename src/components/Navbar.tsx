@@ -107,6 +107,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}`}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Chat with MIZUQI on WhatsApp"
               className="flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 transition-colors font-medium"
             >
               <MessageCircle className="w-3 h-3 text-emerald-600" />
@@ -121,8 +122,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         aria-label="Primary Navigation"
         className={`w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-md py-2'
-            : 'bg-white/92 backdrop-blur-md border-b border-slate-200/60 py-4 sm:py-5'
+            ? 'bg-white/98 border-b border-slate-200 shadow-md py-2'
+            : 'bg-white/95 border-b border-slate-200/60 py-4 sm:py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-2">

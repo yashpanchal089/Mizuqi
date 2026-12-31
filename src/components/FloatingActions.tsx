@@ -22,10 +22,6 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onOpenDemoModa
           className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white shadow-xl shadow-red-900/20 transition-all duration-300 hover:scale-105"
           aria-label="Call Us Now"
         >
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-300 opacity-75" />
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-400" />
-          </span>
           <Phone className="w-5 h-5" />
           <span className="text-xs font-bold tracking-wide">Call Us Now</span>
         </button>
@@ -40,17 +36,13 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({ onOpenDemoModa
           className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white shadow-xl shadow-emerald-900/20 transition-all duration-300 hover:scale-105"
           aria-label="Chat on WhatsApp"
         >
-          <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75" />
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400" />
-          </span>
           <MessageCircle className="w-5 h-5 fill-white/10" />
           <span className="text-xs font-bold tracking-wide">WhatsApp Us</span>
         </a>
       </div>
 
       {/* Mobile Sticky Quick Action Bar (Only on mobile screens) */}
-      <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200 px-3 py-2 shadow-lg">
+      <div className="fixed bottom-0 left-0 right-0 z-40 sm:hidden bg-white/98 border-t border-slate-200 px-3 py-2 shadow-lg">
         <div className="grid grid-cols-3 gap-2">
           {/* Phone Logo Trigger */}
           <button

@@ -83,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
     if (heroPaused) return;
     const timer = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 3500);
+    }, 4500);
     return () => clearInterval(timer);
   }, [heroPaused]);
 
@@ -100,27 +100,29 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
       ========================================================================= */}
       <section className="relative min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center pt-5 sm:pt-8 pb-16 sm:pb-20 px-4 sm:px-8 bg-transparent">
 
-        {/* Ambient Soft Glow Orbs */}
-        <div className="absolute top-1/4 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-sky-200/25 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-80 sm:w-[28rem] h-80 sm:h-[28rem] bg-blue-100/30 rounded-full blur-[120px] pointer-events-none" />
-
         {/* Top-Right Corner Certification & Initiative Logos (flows cleanly on mobile) */}
-        <div className="mb-5 sm:mb-0 sm:absolute sm:top-6 sm:right-8 z-20 flex items-center gap-2 sm:gap-3 bg-white/90 backdrop-blur-md px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div className="mb-5 sm:mb-0 sm:absolute sm:top-6 sm:right-8 z-20 flex items-center gap-2 sm:gap-3 bg-white/95 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl border border-slate-200/80 shadow-sm">
           <img
             src="/images/logos/make-in-india.png"
             alt="Make in India"
+            width={72}
+            height={36}
             className="h-6 sm:h-8 md:h-9 w-auto object-contain"
           />
           <span className="h-4 sm:h-5 w-px bg-slate-200" />
           <img
             src="/images/logos/skill-india.png"
             alt="Skill India"
+            width={72}
+            height={36}
             className="h-6 sm:h-8 md:h-9 w-auto object-contain"
           />
           <span className="h-4 sm:h-5 w-px bg-slate-200" />
           <img
             src="/images/logos/wqa-logo.png"
             alt="Water Quality Association"
+            width={72}
+            height={36}
             className="h-6 sm:h-8 md:h-9 w-auto object-contain"
           />
         </div>
@@ -186,7 +188,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
 
           {/* Right Column: Continuous 4-Image Product & Water Ionizer Hero Slider */}
           <div
-            className="lg:col-span-5 relative animate-float-buoyancy"
+            className="lg:col-span-5 relative"
             onMouseEnter={() => setHeroPaused(true)}
             onMouseLeave={() => setHeroPaused(false)}
           >
@@ -202,6 +204,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                       <img
                         src={slide.src}
                         alt={slide.alt}
+                        width={720}
+                        height={540}
                         loading={idx === 0 ? 'eager' : 'lazy'}
                         decoding="async"
                         fetchPriority={idx === 0 ? 'high' : 'low'}
@@ -230,17 +234,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 </button>
 
                 {/* Frosted telemetry overlays (compact on mobile) */}
-                <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-white/92 backdrop-blur-md px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-sky-200 text-[11px] sm:text-xs shadow-md transition-all">
+                <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4 bg-white/95 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-sky-200 text-[11px] sm:text-xs shadow-md transition-all">
                   <div className="flex items-center gap-1.5 text-sky-700 font-bold">
-                    <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-500 animate-ping" />
+                    <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sky-500" aria-hidden="true" />
                     <span>{activeHeroSlide.topBadge}</span>
                   </div>
-                  <span className="hidden sm:block text-[10px] text-slate-500 font-medium">
+                  <span className="hidden sm:block text-[10px] text-slate-600 font-medium">
                     {activeHeroSlide.topSub}
                   </span>
                 </div>
 
-                <div className="absolute bottom-9 right-2.5 sm:bottom-10 sm:right-4 bg-white/92 backdrop-blur-md px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-sky-200 text-[11px] sm:text-xs text-right shadow-md transition-all">
+                <div className="absolute bottom-9 right-2.5 sm:bottom-10 sm:right-4 bg-white/95 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl border border-sky-200 text-[11px] sm:text-xs text-right shadow-md transition-all">
                   <div className="text-sky-950 font-bold">{activeHeroSlide.bottomTitle}</div>
                   <span className="hidden sm:block text-[10px] text-sky-700 font-mono font-medium">
                     {activeHeroSlide.bottomSub}
@@ -248,7 +252,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 </div>
 
                 {/* Slide Dots (24px+ touch targets) */}
-                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-0.5 bg-slate-900/55 backdrop-blur-md px-2 py-0.5 rounded-full">
+                <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-0.5 bg-slate-900/70 px-2 py-0.5 rounded-full">
                   {HERO_SLIDES.map((_, idx) => (
                     <button
                       type="button"
@@ -268,7 +272,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
               </div>
 
               {/* Decorative Subtle Backglow */}
-              <div className="absolute -inset-4 bg-gradient-to-r from-sky-200/40 to-blue-200/30 rounded-3xl blur-2xl -z-10" />
             </div>
           </div>
         </div>
@@ -288,6 +291,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
             <img
               src="/images/call-us-now.png"
               alt="Call Us Now +91 98929 32622"
+              width={260}
+              height={112}
               loading="lazy"
               decoding="async"
               className="h-24 sm:h-28 w-auto object-contain mx-auto sm:mx-0 group-hover:scale-[1.02] transition-transform"
@@ -333,7 +338,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
       {/* =========================================================================
           PRODUCT SHOWCASE SECTION
       ========================================================================= */}
-      <section className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section
+        className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
+        style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 650px' }}
+      >
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
             <Droplets className="w-3.5 h-3.5 text-sky-600" />
@@ -359,6 +367,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 <img
                   src={product.image}
                   alt={product.name}
+                  width={480}
+                  height={360}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
@@ -428,7 +438,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
       {/* =========================================================================
           TECHNOLOGY OVERVIEW & WATER SCIENCE
       ========================================================================= */}
-      <section className="py-24 bg-slate-50/70 border-y border-slate-200">
+      <section
+        className="py-24 bg-slate-50/70 border-y border-slate-200"
+        style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 700px' }}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Visual Column */}
@@ -437,6 +450,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 <img
                   src="/images/ionization-cell.jpg"
                   alt="Precision Electrolytic Ionization Cell Technology"
+                  width={720}
+                  height={540}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-auto object-cover"
@@ -517,7 +532,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
       {/* =========================================================================
           WHY CHOOSE MIZUQI
       ========================================================================= */}
-      <section className="py-24 px-4 sm:px-8 max-w-7xl mx-auto">
+      <section
+        className="py-24 px-4 sm:px-8 max-w-7xl mx-auto"
+        style={{ contentVisibility: 'auto', containIntrinsicSize: '1px 650px' }}
+      >
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sky-700 bg-sky-50 px-3 py-1 rounded-full border border-sky-200">
             <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
@@ -606,6 +624,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
                 <img
                   src="/images/lab-testing.jpg"
                   alt="MIZUQI Water Technology Spectrometry and Assembly Lab"
+                  width={720}
+                  height={540}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-auto object-cover"
@@ -645,7 +665,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-3.5 rounded-full font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-md transition-all text-sm flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full font-bold text-white bg-emerald-700 hover:bg-emerald-800 shadow-md transition-all text-sm flex items-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp: {COMPANY_INFO.whatsappDisplay}</span>

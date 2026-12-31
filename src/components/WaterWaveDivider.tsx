@@ -14,11 +14,12 @@ export const WaterWaveDivider: React.FC<WaterWaveDividerProps> = ({
       className={`w-full overflow-hidden leading-none pointer-events-none select-none ${
         flip ? 'rotate-180' : ''
       } ${className}`}
+      style={{ contain: 'layout paint' }}
       aria-hidden="true"
     >
-      <div className="relative h-12 sm:h-16 w-[200%] flex">
+      <div className="relative h-10 sm:h-14 w-full">
         <svg
-          className="w-full h-full animate-water-wave text-sky-100/70"
+          className="w-full h-full text-sky-100/70"
           viewBox="0 0 1200 120"
           preserveAspectRatio="none"
         >
@@ -28,7 +29,7 @@ export const WaterWaveDivider: React.FC<WaterWaveDividerProps> = ({
           />
         </svg>
         <svg
-          className="w-full h-full animate-water-wave-slow text-sky-200/40 absolute inset-0"
+          className="w-full h-full text-sky-200/40 absolute inset-0"
           viewBox="0 0 1200 120"
           preserveAspectRatio="none"
         >

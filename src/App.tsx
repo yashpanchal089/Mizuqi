@@ -121,8 +121,8 @@ export const App: React.FC = () => {
         onOpenDemoModal={() => handleOpenDemoModal()}
       />
 
-      {/* Main Page View with Fluid Water Entry Animation */}
-      <main key={currentPage} className="flex-1 animate-water-enter relative z-10">
+      {/* Main Page View */}
+      <main key={currentPage} className={`flex-1 relative z-10 ${currentPage !== 'home' ? 'animate-water-enter' : ''}`}>
         <Suspense
           fallback={
             <div className="min-h-[50vh] flex items-center justify-center text-sky-800 text-sm font-semibold">
