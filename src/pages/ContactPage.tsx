@@ -177,9 +177,9 @@ export const ContactPage: React.FC = () => {
             <Navigation className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-[11px] font-mono text-sky-700 font-semibold uppercase">Malad East Lounge</div>
-            <div className="text-sm font-bold text-sky-950 mt-0.5">Raheja Tipco Plaza</div>
-            <p className="text-xs text-slate-500 mt-1">Gautam Nagar, Mumbai 400097</p>
+            <div className="text-[11px] font-mono text-sky-700 font-semibold uppercase">Malad East, Mumbai</div>
+            <div className="text-sm font-bold text-sky-950 mt-0.5">21, Khot Dongri CHS</div>
+            <p className="text-xs text-slate-600 mt-1">Rani Sati Road, Near Passport Office, Mumbai - 400097</p>
           </div>
           <div className="text-xs font-semibold text-sky-700 flex items-center gap-1">
             <span>Get Google Directions</span>
@@ -469,7 +469,7 @@ export const ContactPage: React.FC = () => {
               loading="lazy"
             />
             <div className="absolute bottom-2 left-2 right-2 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-200 text-[11px] text-slate-700 flex items-center justify-between shadow-xs">
-              <span className="font-medium">Raheja Tipco Plaza &bull; Malad East, Mumbai</span>
+              <span className="font-medium">21, Khot Dongri CHS &bull; Malad East, Mumbai</span>
               <a
                 href={COMPANY_INFO.googleMapsUrl}
                 target="_blank"

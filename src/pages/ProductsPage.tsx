@@ -85,7 +85,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           Engineered Water Appliances
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Explore precision Japanese-inspired electrolytic water ionizers, multi-stage RO purification cabinets, and high-adsorption replacement filter cartridges.
+          Explore precision Japanese-inspired electrolytic water ionizers, multi-stage purification cabinets, and high-adsorption replacement filter cartridges.
         </p>
 
         {/* Client Disclaimer Alert Banner */}
@@ -281,7 +281,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             SMPS Power Supply &amp; Electrolysis Chamber Engineering
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Built around high-frequency Switching Mode Power Supply (SMPS) stability and round-edge platinum-coated titanium mesh electrolysis.
+            Built around high-frequency Switching Mode Power Supply (SMPS) stability and round-edge platinum-coated titanium solid electrolysis.
           </p>
         </div>
 
@@ -346,14 +346,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             </div>
 
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              The electrolysis cell is the most critical part of a water ionizer, where plate surface treatment determines efficiency. MIZUQI uses a <strong>round-edge platinum-coated titanium mesh</strong> engineered for electrical characteristics—preventing gas-layer adhesion across the entire electrode plate.
+              The electrolysis cell is the most critical part of a water ionizer, where plate surface treatment determines efficiency. MIZUQI uses a <strong>round-edge platinum-coated titanium solid</strong> engineered for electrical characteristics—preventing gas-layer adhesion across the entire electrode plate.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
               <div className="p-4 rounded-2xl bg-white border border-slate-200 space-y-1.5">
                 <div className="text-xs font-bold text-sky-950">Broad Surface Area</div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  Micro-textured coated mesh provides a broader actual surface area than standard electroplated plates.
+                  Micro-textured coated solid provides a broader actual surface area than standard electroplated plates.
                 </p>
               </div>
 

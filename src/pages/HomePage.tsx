@@ -586,7 +586,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenDemoModal 
             </div>
             <h3 className="text-lg font-bold text-sky-950">Direct Malad Service</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Direct headquarters support located at Raheja Tipco Plaza, Malad East, Mumbai, with genuine replacement cartridges and prompt technician response.
+              Direct headquarters support located at 21, Khot Dongri CHS, Rani Sati Road, Malad East, Mumbai - 400097, with genuine replacement cartridges and prompt technician response.
             </p>
           </div>
         </div>

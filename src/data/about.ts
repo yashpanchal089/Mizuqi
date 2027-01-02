@@ -111,7 +111,7 @@ export const ABOUT_DATA = {
     mumbaiHQ: {
       city: "Mumbai, Maharashtra",
       role: "Corporate Headquarters, Executive Demo Lounge & Regional Technical Center",
-      location: "Raheja Tipco Plaza, Shah Arcade 2, Unit 2/B, Rani Sati Marg, Malad East, Mumbai 400097",
+      location: "21, Khot Dongri CHS, Rani Sati Road, Near Passport Office, Malad East, Mumbai - 400097",
       status: "Active & Open for Appointments"
     },
     puneFacility: {

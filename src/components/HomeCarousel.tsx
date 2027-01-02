@@ -20,12 +20,12 @@ const SLIDES = [
   {
     id: 'ionizer-slide',
     badge: 'Alkaline Water Ionizers • 2 Models',
-    title: 'Hydrogen-Rich Alkaline Water with -400 mV+ ORP',
+    title: 'Hydrogen-Rich Alkaline Water with ORP -400 mV+',
     subtitle: '7 & 9 Round-Edge Platinum-Coated Titanium Mesh Plates',
     description:
       'Dualized water inlet and SMPS high-frequency power deliver crisp 8.5–9.5 pH drinking water rich in dissolved molecular hydrogen (H₂) plus acidic 3.5–5.5 pH utility streams.',
     image: '/images/ionization-cell.jpg',
-    stats: ['pH 3.0 – 12.0 Range', '-400 mV+ ORP', 'DARC Self-Clean'],
+    stats: ['pH 2.5 – 11.5 Range', 'ORP -400 mV+'],
     ctaLabel: 'Explore Ionizers',
     targetPage: 'products',
     targetCategory: 'ionizer' as ProductCategory,

@@ -38,16 +38,16 @@ export const COMPANY_INFO: CompanyInfo = {
   whatsappDisplay: "+91 98929 32622",
   email: "mukeshamal@gmail.com",
   address: {
-    line1: "Raheja Tipco Plaza, Shah Arcade 2, Unit 2/B",
-    line2: "Rani Sati Marg, Gautam Nagar",
+    line1: "21, Khot Dongri CHS",
+    line2: "Rani Sati Road, Near Passport Office",
     locality: "Malad East",
     city: "Mumbai",
     state: "Maharashtra",
     pincode: "400097",
     country: "India",
-    full: "Raheja Tipco Plaza, Shah Arcade 2, Unit 2/B, Rani Sati Marg, Gautam Nagar, Malad East, Mumbai, Maharashtra 400097, India"
+    full: "21, Khot Dongri CHS, Rani Sati Road, Near Passport Office, Malad East, Mumbai - 400097"
   },
-  googleMapsUrl: "https://www.google.com/maps/search/Raheja%20Tipco%20Plaza%20Shah%20Arcade%202%2C%20Unit%202%2FB%2C%20Rani%20Sati%20Marg%2C%20Malad%2C%20Gautam%20Nagar%2C%20Malad%20East%2C%20Mumbai%2C%20Maharashtra%20400097%2C%20India/@19.1837,72.8549,17z?hl=en",
+  googleMapsUrl: "https://www.google.com/maps/search/21%2C%20Khot%20Dongri%20CHS%2C%20Rani%20Sati%20Road%2C%20Near%20Passport%20Office%2C%20Malad%20East%2C%20Mumbai%20-%20400097/@19.1837,72.8549,17z?hl=en",
   manufacturing: {
     puneNote: "Pune Assembly & Calibration Facility (Operations details subject to client final confirmation)",
     suratNote: "Surat Component Engineering & Warehousing Unit (Operations details subject to client final confirmation)",
